@@ -69,8 +69,18 @@ async function main() {
       "Upgrade-Insecure-Requests": "1",
     },
   });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const html = await res.text();
+  let html;
+  if (res.ok) {
+    html = await res.text();
+  } else {
+    console.log(`直接取得 HTTP ${res.status}、テキスト化サービス経由で再試行`);
+    const readerUrl = "https://" + "r.jina.ai" + "/" + LIST_URL;
+    const readerRes = await fetch(readerUrl, {
+      headers: { Accept: "text/plain" },
+    });
+    if (!readerRes.ok) throw new Error(`HTTP ${res.status} / reader HTTP ${readerRes.status}`);
+    html = await readerRes.text();
+  }
   const fetched = parseItems(html);
   if (fetched.length === 0) {
     throw new Error("商品が読み取れませんでした（ページ形式が変わった可能性）");
