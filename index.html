@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>キタムラ中古新着</title>
+<title>中古カメラ新着</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#c0392b">
 <style>
@@ -25,9 +25,14 @@
 </head>
 <body>
 <header>
-  <h1>キタムラ中古新着</h1>
+  <h1>中古カメラ新着</h1>
   <p id="updated">読み込み中…</p>
 </header>
+<div class="bar" id="shops">
+  <button data-shop="">全部</button>
+  <button data-shop="カメラのキタムラ">キタムラ</button>
+  <button data-shop="マップカメラ">マップカメラ</button>
+</div>
 <div class="bar">
   <input id="q" type="search" placeholder="商品名で絞り込み">
   <button id="reload">更新</button>
@@ -37,6 +42,7 @@
 <script>
 const LIST_URL = "https://shop.kitamura.jp/ec/list?type=u&limit=40&page=1&sort=update_date";
 let items = [];
+let shopFilter = "";
 const seenKey = "seenCodes";
 const seen = new Set(JSON.parse(localStorage.getItem(seenKey) || "[]"));
 
@@ -48,7 +54,9 @@ function fmtDate(iso) {
 function render() {
   const q = document.getElementById("q").value.trim();
   const list = document.getElementById("list");
-  const filtered = items.filter(i => !q || (i.name || "").includes(q));
+  const filtered = items.filter(i =>
+    (!shopFilter || (i.shop || "カメラのキタムラ") === shopFilter) &&
+    (!q || (i.name || "").includes(q)));
   if (!filtered.length) {
     list.innerHTML = '<div class="empty">まだ商品がありません。<br>次の自動更新で追加されます。</div>';
     return;
@@ -56,7 +64,8 @@ function render() {
   list.innerHTML = filtered.map(i => `
     <div class="item">
       <div class="name">${seen.has(i.code) ? "" : '<span class="badge">NEW</span>'}${escapeHtml(i.name || "商品")}</div>
-      <div class="meta">${escapeHtml(i.price || "")}　追加: ${fmtDate(i.firstSeen)}　管理コード: ${i.code}</div>
+      <div class="meta">${escapeHtml(i.shop || "カメラのキタムラ")}　${escapeHtml(i.price || "")}　追加: ${fmtDate(i.firstSeen)}</div>
+      ${i.url ? `<div class="meta"><a href="${escapeHtml(i.url)}" target="_blank" rel="noopener">商品ページを開く</a></div>` : ""}
     </div>`).join("");
 }
 
@@ -80,6 +89,8 @@ async function load() {
 }
 
 document.getElementById("q").addEventListener("input", render);
+document.querySelectorAll("#shops button").forEach(b =>
+  b.addEventListener("click", () => { shopFilter = b.dataset.shop; render(); }));
 document.getElementById("reload").addEventListener("click", load);
 load();
 </script>
