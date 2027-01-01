@@ -1,5 +1,25 @@
 [
   {
+    "code": "fujiya:C2120146035785",
+    "shop": "フジヤカメラ",
+    "name": "ライカ D-LUX8 19191",
+    "price": "￥211,200",
+    "rank": "B",
+    "image": "data:image/gif;base64,R0lGODlhAQABAGAAACH5BAEKAP8ALAAAAAABAAEAAAgEAP8FBAA7",
+    "url": "https://www.fujiya-camera.co.jp/shop/g/gC2120146035785/",
+    "firstSeen": "2027-01-01T12:33:51.904Z"
+  },
+  {
+    "code": "fujiya:C2120188991391",
+    "shop": "フジヤカメラ",
+    "name": "500C/M クローム",
+    "price": "￥158,400",
+    "rank": "B",
+    "image": "data:image/gif;base64,R0lGODlhAQABAGAAACH5BAEKAP8ALAAAAAABAAEAAAgEAP8FBAA7",
+    "url": "https://www.fujiya-camera.co.jp/shop/g/gC2120188991391/",
+    "firstSeen": "2027-01-01T12:33:51.904Z"
+  },
+  {
     "code": "naniwa:2221000213483",
     "shop": "カメラのナニワ",
     "name": "�y���Áz(�p�i�\\�j�b�N) Panasonic DMC-LX100-K",
