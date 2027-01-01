@@ -65,7 +65,7 @@ function render() {
     <div class="item">
       <div class="name">${seen.has(i.code) ? "" : '<span class="badge">NEW</span>'}${escapeHtml(i.name || "商品")}</div>
       <div class="meta">${escapeHtml(i.shop || "カメラのキタムラ")}　${escapeHtml(i.price || "")}　追加: ${fmtDate(i.firstSeen)}</div>
-      ${i.url ? `<div class="meta"><a href="${escapeHtml(i.url)}" target="_blank" rel="noopener">商品ページを開く</a></div>` : ""}
+      ${i.url ? `<div class="meta"><a href="${escapeHtml(i.url.replace("/ec/item/","/ec/used/"))}" target="_blank" rel="noopener">商品ページを開く</a></div>` : ""}
     </div>`).join("");
 }
 
