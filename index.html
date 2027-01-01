@@ -63,7 +63,7 @@ function render() {
   }
   list.innerHTML = filtered.map(i => `
     <div class="item">
-      <div class="name">${seen.has(i.code) ? "" : '<span class="badge">NEW</span>'}${escapeHtml(i.name || "商品")}</div>
+      ${i.image ? `<img src="${escapeHtml(i.image)}" alt="" loading="lazy" style="width:100%;max-height:220px;object-fit:contain;border-radius:8px;margin-bottom:8px;background:#fff">` : ""}<div class="name">${seen.has(i.code) ? "" : '<span class="badge">NEW</span>'}${escapeHtml(i.name || "商品")}${i.rank ? `　<span style="color:#c00">【${escapeHtml(i.rank)}】</span>` : ""}</div>
       <div class="meta">${escapeHtml(i.shop || "カメラのキタムラ")}　${escapeHtml(i.price || "")}　追加: ${fmtDate(i.firstSeen)}</div>
       ${i.url ? `<div class="meta"><a href="${escapeHtml(i.url.replace("/ec/item/","/ec/used/"))}" target="_blank" rel="noopener">商品ページを開く</a></div>` : ""}
     </div>`).join("");
